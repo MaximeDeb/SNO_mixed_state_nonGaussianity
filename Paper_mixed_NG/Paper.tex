@@ -305,25 +305,16 @@ standard auxiliary-mode extension.
 
 \tocheck{We're here}
 
-\emph{Self-contained alternative for (ii)$\Rightarrow$(iv).} We give
-the argument in four steps, none of which uses positivity,
-normalization, or particle-number conservation of $\rho$. Throughout,
-$\kket\psi=\kket\rho/\sqrt N$ with $N=\Tr(\rho^2)$, which is a
-\emph{pure} state of the $4L$-Majorana super-system for any $\rho$;
-this is the only place where purity is needed, and it is automatic.
+\emph{Self-contained alternative for (ii)$\Rightarrow$(iv).} We give the argument in four steps, none of which uses positivity, normalization, or particle-number conservation of $\rho$, and is based on the factorization of $\rho$ in the  \emph{super natural orbitals} (SNO) basis. Throughout, we use the normalized $\kket\psi = \kket\rho/\sqrt N$ with $N=\Tr(\rho^2)$, which is a \emph{pure} state of the $4L$-Majorana doubled system for any $\rho$: this is the only place where purity is needed, and it is obtained by definition.
 
-\emph{(a) Normal form and super-orbitals.} $\Gamma^{(s)}$ is real
-antisymmetric, so by the Youla--Williamson normal form there exists
-$O\in SO(4L)$ with
+\emph{(a) Normal form and super-orbitals.} $\Gamma^{(s)}$ is a real antisymmetric matrix, such that it can be put in a Williamson normal form using $O\in SO(4L)$:
 \begin{equation}
   O\,\Gamma^{(s)}O^{T}
-  =\bigoplus_{j=1}^{2L}\nu_j\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+  =\bigoplus_{j=1}^{2L}\begin{pmatrix}0&\nu_j\\-\nu_j&0\end{pmatrix},
   \qquad \nu_j\in[0,1].
-  \label{eq:youla}
+  \label{eq:williamson}
 \end{equation}
-The rotated maps $\tilde m_A=\sum_B O_{AB}m_B$ obey the same algebra
-$\{\tilde m_A,\tilde m_B\}=2\delta_{AB}$, and the $2L$ \emph{super
-natural orbitals} (SNOs)
+The orthogonal matrix $O$ can be used to \emph{rotate} the super-majoranas $\tilde m_i^{}=\sum_j O_{ij}m_j$, which obey the same algebra $\{\tilde m_i,\tilde m_j\}=2\delta_{ij}$, and through which we can define the $2L$ SNOs:
 \begin{equation}
   q_j=\tfrac12\big(\tilde m_{2j-1}+i\,\tilde m_{2j}\big),
   \qquad
@@ -343,34 +334,131 @@ which are the $4L$ eigenvalues $n^{\pm}_j$ of
 $R=\tfrac12(\mathds 1_{4L}+i\Gamma^{(s)})$. In particular
 $S_{\rm lin}=\tfrac12\sum_j(1-\nu_j^2)=2\sum_j n_j(1-n_j)$.
 
-\emph{(b) Saturation of Cauchy--Schwarz.} Let
-$P_j=q^\dagger_jq_j=P_j^{\dagger}=P_j^{2}$. Cauchy--Schwarz applied to
-the pair $\kket\psi,\;P_j\kket\psi$ gives
-$\bbra{\psi}P_j\kket{\psi}^2\le\bbra{\psi}P_j^2\kket{\psi}$, i.e.
-$n_j^2\le n_j$, with equality \emph{iff} $P_j\kket\psi$ is
-proportional to $\kket\psi$. Equivalently, in variance form,
+\emph{(b) Saturation of Cauchy--Schwarz.} Write
+$P_j=q^\dagger_jq_j$, a Hermitian projector, $P_j^\dagger=P_j=P_j^2$.
+We use the Cauchy--Schwarz inequality in the Hilbert--Schmidt space
+$\mathcal B(\mathcal H)$: for any $\kket u,\kket v$,
 \begin{equation}
-  n_j(1-n_j)
-  =\bbra{\psi}P_j^{2}\kket{\psi}-\bbra{\psi}P_j\kket{\psi}^{2}
-  =\big\|\,(P_j-n_j)\kket\psi\,\big\|^{2}_{\rm HS}.
+  \big|\bbrakket{u}{v}\big|^{2}\;\le\;\bbrakket{u}{u}\,\bbrakket{v}{v},
+  \label{eq:cs}
+\end{equation}
+with equality \emph{iff} $\kket u$ and $\kket v$ are linearly
+dependent.
+
+\emph{(b.1) The occupations are bounded.} Apply \eqref{eq:cs} to
+$\kket u=\kket\psi$ (normalized) and $\kket v=P_j\kket\psi$. Using
+$P_j^\dagger P_j=P_j^2=P_j$ one has
+$\bbrakket{v}{v}=\bbra\psi P_j\kket\psi=n_j$ and
+$\bbrakket{u}{v}=n_j$, so \eqref{eq:cs} reads
+\begin{equation}
+  n_j^{2}\;\le\;n_j
+  \qquad\Longleftrightarrow\qquad
+  n_j\in[0,1],
+  \label{eq:nbound}
+\end{equation}
+which derives, rather than assumes, the range of the SNO occupations
+quoted in (i)$\Leftrightarrow$(ii), and hence $\nu_j\in[0,1]$ in
+\eqref{eq:youla}.
+
+\emph{(b.2) The defect is the linear entropy.} Define the
+Cauchy--Schwarz defect of the pair $(\kket\psi,P_j\kket\psi)$,
+\begin{equation}
+  \delta_j\;\equiv\;\bbrakket{u}{u}\bbrakket{v}{v}-\big|\bbrakket{u}{v}\big|^{2}
+  \;=\;n_j-n_j^{2}\;=\;n_j(1-n_j)\;\ge\;0 .
+  \label{eq:defect}
+\end{equation}
+Comparing with \eqref{eq:occ}, $\delta_j=\tfrac14(1-\nu_j^{2})$, so
+that
+\begin{equation}
+  S_{\rm lin}(\rho)=\sum_{\alpha=1}^{4L}n_\alpha(1-n_\alpha)
+  =2\sum_{j=1}^{2L}\delta_j .
+  \label{eq:slindefect}
+\end{equation}
+The linear correlation entropy is therefore, literally, the total
+failure of Cauchy--Schwarz to saturate over the $2L$ super-orbitals.
+Since $\kket u$ is normalized, the standard geometric form of the
+defect is the squared distance from $\kket v$ to the ray of
+$\kket u$,
+\begin{equation}
+  \delta_j=\big\|\,P_j\kket\psi-n_j\kket\psi\,\big\|^{2}_{\rm HS}
+  =\big\|\,(P_j-n_j)\kket\psi\,\big\|^{2}_{\rm HS}
+  =\mathrm{Var}_\psi(P_j),
   \label{eq:variance}
 \end{equation}
-Hence $S_{\rm lin}=0$ forces every term to vanish, and \eqref{eq:variance}
-promotes each occupation to an exact eigenvalue:
+i.e.\ the fluctuation of the one-body observable $P_j$ in the state
+$\kket\psi$.
+
+\emph{(b.3) Saturation and its consequence.} Because $\delta_j\ge0$
+term by term, $S_{\rm lin}=0$ forces \emph{simultaneous} saturation,
+$\delta_j=0$ for every $j$. By the equality condition of
+\eqref{eq:cs}, $P_j\kket\psi=\lambda_j\kket\psi$ for some
+$\lambda_j\in\mathbb C$; applying $P_j$ once more and using
+$P_j^2=P_j$ gives $\lambda_j^2=\lambda_j$, and pairing with
+$\bbra\psi$ gives $\lambda_j=n_j$. Hence
 \begin{equation}
   S_{\rm lin}(\rho)=0
   \;\Longleftrightarrow\;
   \nu_j=1\ \forall j
   \;\Longleftrightarrow\;
-  P_j\kket\psi=n_j\kket\psi,\quad n_j\in\{0,1\}.
+  P_j\kket\psi=n_j\kket\psi,\quad n_j\in\{0,1\}\ \forall j.
   \label{eq:eigen}
 \end{equation}
-Equivalently $(\Gamma^{(s)})^2=-\mathds 1_{4L}$, i.e.\ $R^2=R$: the
+Equivalently $(\Gamma^{(s)})^{2}=-\mathds 1_{4L}$, i.e.\ $R^2=R$: the
 one-body matrix is a projector, which is Wick's theorem in
-super-space. We stress that \eqref{eq:variance} is an identity for
-\emph{pure} states only; it is precisely the purity of $\kket\psi$,
-guaranteed for arbitrarily mixed $\rho$, that makes the single-copy
-obstruction disappear here.
+super-space.
+
+\emph{(b.4) Factorized form of the defect.} It is useful to record the
+form of $\delta_j$ that feeds directly into step~(c). From
+$\{q_j,q^\dagger_j\}=1$,
+\begin{equation}
+  n_j=\big\|q_j\kket\psi\big\|^{2}_{\rm HS},
+  \qquad
+  1-n_j=\big\|q^\dagger_j\kket\psi\big\|^{2}_{\rm HS},
+  \label{eq:norms}
+\end{equation}
+so the defect \emph{factorizes},
+$\delta_j=\|q_j\kket\psi\|^2\,\|q^\dagger_j\kket\psi\|^2$. This is
+again \eqref{eq:cs}, now applied to the pair
+$\kket u=q_j\kket\psi$, $\kket v=q^\dagger_j\kket\psi$, whose inner
+product vanishes identically by fermionic nilpotency,
+$\bbrakket{u}{v}=\bbra\psi (q^\dagger_j)^2\kket\psi=0$; the
+nontrivial input here is the nilpotency, the inequality itself being
+degenerate. Saturation then means that one of the two factors
+vanishes,
+\begin{equation}
+  \delta_j=0
+  \qquad\Longleftrightarrow\qquad
+  q_j\kket\rho=0
+  \quad\text{or}\quad
+  q^\dagger_j\kket\rho=0,
+  \label{eq:annih}
+\end{equation}
+which is exactly the quasiparticle-vacuum condition used below, with
+the two alternatives corresponding to $n_j=0$ and $n_j=1$.
+
+\emph{(b.5) Where purity enters.} The equality condition of
+\eqref{eq:cs} yields a \emph{rank-one} conclusion --- the state lies
+on a single ray --- and such a conclusion is informative only if the
+state is itself rank one. This is the precise sense in which the
+construction is needed: for a mixed $\rho$, the single-copy
+occupations obey \eqref{eq:defect} with $\delta_j>0$ generically
+\emph{even when $\rho$ is Gaussian} [Appendix~B(i): a thermal mode at
+filling $f$ has $\delta=f(1-f)>0$], so the single-copy defect
+diagnoses mixedness rather than non-Gaussianity. Vectorization
+removes the obstruction at no cost, since $\kket\rho/\sqrt N$ is pure
+for every $\rho$ whatsoever, and \eqref{eq:annih} may then be read as
+a statement about $\rho$ itself.
+
+\emph{(b.6) Stability.} Nothing above requires exact saturation.
+Summing \eqref{eq:variance} over $j$ and using \eqref{eq:slindefect},
+\begin{equation}
+  \sum_{j=1}^{2L}\big\|(P_j-n_j)\kket\psi\big\|^{2}_{\rm HS}
+  =\tfrac12\,S_{\rm lin}(\rho),
+  \label{eq:stability}
+\end{equation}
+so $S_{\rm lin}$ controls the aggregate failure of $\kket\rho$ to be a
+joint eigenvector of the super-orbital number operators, which is the
+qualitative content of the distance bound~\eqref{eq:distance}.
 
 \emph{(c) Quasiparticle vacuum and BCS form.} The $2L$ operators
 $\{P_j\}$ commute and generate a maximal abelian algebra: their joint
