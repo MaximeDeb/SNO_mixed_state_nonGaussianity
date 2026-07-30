@@ -26,7 +26,7 @@
 
 % =====================================================================
 \begin{abstract}
-Deciding whether a fermionic density matrix is Gaussian is a basic question for quantum simulation and for the resource theory of interactions, yet no single-copy one-body quantity can answer it: the covariance matrix conflates mixedness with non-Gaussianity. We show that the one-body density matrix of the \emph{vectorized} state is a faithful diagnostic: its spectrum lies in $\{0,1\}$ if and only if $\rho$ is Gaussian, for any purity and including pairing terms. The proof rests on an exact identity equating the linear entropy of this spectrum with the Hilbert-Schmidt norm of the commutator $[\Lambda,\rho\otimes\rho]$ underlying known algebraic Gaussianity criteria, which thereby acquire a spectral, graded, and basis-constructive form. The associated correlation entropy is norm-equivalent to the distance from the Gaussian manifold, and its eigenvectors identify the super-orbitals supporting the non-Gaussian correlations. We demonstrate the diagnostic on thermal states and subsystem density matrices of interacting fermion chains, exhibit noise-enhanced non-Gaussianity invisible to standard covariance-based witnesses, and construct explicit witness-blind states detected by our quantity. The non-Gaussianity diagnostic is directly accessible to quantum Monte Carlo and tensor networks on the numerical side, and to randomized measurements on the experimental one.
+Deciding whether a fermionic density matrix is Gaussian is a basic question for quantum simulation and for the resource theory of interactions, yet no single-copy one-body quantity can answer it: the covariance matrix conflates mixedness with non-Gaussianity. We show that the one-body density matrix of the \emph{vectorized} state is a faithful diagnostic: its spectrum lies in $\{0,1\}$ if and only if $\rho$ is Gaussian, for any purity and including pairing terms. The proof rests on an exact identity equating the linear entropy of this spectrum with the Hilbert--Schmidt norm of the commutator $[\Lambda,\rho\otimes\rho]$ underlying known algebraic Gaussianity criteria, which thereby acquire a spectral, graded, and basis-constructive form. The associated correlation entropy is norm-equivalent to the distance from the Gaussian manifold, and its eigenvectors identify the super-orbitals supporting the non-Gaussian correlations. We demonstrate the diagnostic on thermal states and subsystem density matrices of interacting fermion chains, exhibit noise-enhanced non-Gaussianity invisible to standard covariance-based witnesses, and construct explicit witness-blind states detected by our quantity. The non-Gaussianity diagnostic is directly accessible to quantum Monte Carlo and tensor networks on the numerical side, and to randomized measurements on the experimental one.
 \end{abstract}
  
 \maketitle
@@ -51,7 +51,7 @@ Deciding whether a fermionic density matrix is Gaussian is a basic question for 
 %\youwrite{(1) why fermionic non-Gaussianity matters (classical simulability of fermionic linear optics~\cite{terhal2002,bravyi2004}, resource theories of interactions/%magic~\cite{hebenstreit2019,sierant2026magic,dias2024,reardon2024}); (2) the mixed-state problem: single-copy covariance data cannot separate mixedness from interactions, so recent %works construct one-sided purity-corrected witnesses~\cite{haug2026}, entropic lower bounds~\cite{ares2026}, convolution tests~\cite{lyu2024}, and convex-roof or pure-state %measures~\cite{tarabunga2026cov,coffman2025}; exact algebraic criteria exist-$[\Lambda,\rho\otimes\rho]=0$ characterizes even Gaussian states~\cite{bravyi2004,demelo2013}, with
 %a Choi-kernel formulation given recently in Ref.~\cite{tarabunga2026bell}-but are binary yes/no operator equations that have not served as quantitative many-body diagnostics; (3) %announce the result: the one-body sector of the vectorized state exhausts the criterion, and turns it into a faithful, spectral, measurable quantity with an optimal orbital basis.} \\
 
-\emph{Setup.} We consider a system of $L$ fermionic modes with Majorana operators $\gamma_a$, with $a=1,\dots,2L$, obeying the canonical anti-commutation relations $\{\gamma_a,\gamma_b\}=2\delta_{ab}$. Operators are vectorized via the Choi–Jamio{\l}kowski isomorphism  $\kket{O}=( O\otimes\mathds 1 )\sum_i |i\rangle \otimes |i\rangle $, with Hilbert-Schmidt inner product $\bbrakket{A}{B}=\Tr(A^\dagger B)$ and norm $N=\Tr( O^\dagger O)$. The essential structural fact is that the vectorized density matrix $\kket{\rho}$ is a \emph{pure} state of a doubled system of $2L$ modes for \emph{any} density matrix $\rho$: vectorization yields purification, so the mixedness that obstructs single-copy diagnostics becomes absent by construction.
+\emph{Setup.} We consider a system of $L$ fermionic modes with Majorana operators $\gamma_a$, with $a=1,\dots,2L$, obeying the canonical anti-commutation relations $\{\gamma_a,\gamma_b\}=2\delta_{ab}$. Operators are vectorized via the Choi–Jamio{\l}kowski isomorphism  $\kket{O}=( O\otimes\mathds 1 )\sum_i |i\rangle \otimes |i\rangle $, with Hilbert--Schmidt inner product $\bbrakket{A}{B}=\Tr(A^\dagger B)$ and norm $N=\Tr( O^\dagger O)$. The essential structural fact is that the vectorized density matrix $\kket{\rho}$ is a \emph{pure} state of a doubled system of $2L$ modes for \emph{any} density matrix $\rho$: vectorization yields purification, so the mixedness that obstructs single-copy diagnostics becomes absent by construction.
  
 We introduce $4L$ super-Majorana operators acting on the doubled system as follows:
 \begin{equation}
@@ -59,7 +59,7 @@ We introduce $4L$ super-Majorana operators acting on the doubled system as follo
 	m_{2L+a}\kket{O}=i(-1)^{|O|}\kket{O\gamma_a},
 	\label{eq:supermajo}
 \end{equation}
-where $|O|$ denotes the fermion parity of the operator. The parity of the right-multiplying Majoranas is taken care of through a Klein factor converting mutually commuting left and right multiplications into a single anticommuting family, $\{m_i,m_j\}=2\delta^{}_{ij}$, and each $m_A$ is Hermitian with respect to the Hilbert-Schmidt inner product. This construction is similar to the third quantization of Ref.~\cite{prosen2008}, detailed in the Supplemental Material (SM)~\cite{SM}, Sec.~S1.
+where $|O|$ denotes the fermion parity of the operator. The parity of the right-multiplying Majoranas is taken care of through a Klein factor converting mutually commuting left and right multiplications into a single anticommuting family, $\{m_i,m_j\}=2\delta^{}_{ij}$, and each $m_A$ is Hermitian with respect to the Hilbert--Schmidt inner product. This construction is similar to the third quantization of Ref.~\cite{prosen2008}, detailed in the Supplemental Material (SM)~\cite{SM}, Sec.~S1.
 
 The central object of this work is the one-body density matrix of operators (OBDMO), introduced in Ref.~\cite{debertolis_sno} for number-conserving operators in the $2L\times 2L$ complex-fermion form, and extended here to arbitrary even operators including pairing terms through its $4L\times 4L$ Majorana \emph{super-}covariance matrix:
 \begin{equation}
@@ -79,7 +79,7 @@ where the superscript $(s)$ stands for the \emph{super}-covariance matrix. $\Gam
 	\label{eq:blocks}\\
 	\Delta_{ab}&=\tfrac{1}{N}\Tr\big( O^\dagger\gamma_a\, O\,\gamma_b\big).\nonumber
 \end{align}
-All elements of the super-covariance matrix are defined as Hilbert-Schmidt product in operator space using traces of operators, and thus one does not require density matrices to be actually vectorized, and left and right application of standard Majorana operators are sufficient. The Majorana super-operators defined in Eq.~\eqref{eq:supermajo} serve to establish that $\Gamma^{(s)}$ is the covariance of a pure state, such that $|\nu_j| \leq 1$.
+All elements of the super-covariance matrix are defined as Hilbert--Schmidt product in operator space using traces of operators, and thus one does not require density matrices to be actually vectorized, and left and right application of standard Majorana operators are sufficient. The Majorana super-operators defined in Eq.~\eqref{eq:supermajo} serve to establish that $\Gamma^{(s)}$ is the covariance of a pure state, such that $|\nu_j| \leq 1$.
 
 For a density matrix, $ O=\rho=\rho^\dagger$, the diagonal blocks coincide, $\Gamma^{}_{L}=\Gamma^{}_{R}=\Gamma_{\rho^{2}}$, corresponding to the ordinary covariance matrix of the normalized state $\rho^2/N$, while the off-diagonal block $\Delta^{}_{ab}=\Tr(\rho\gamma_a\rho\gamma_b)/N$ is a genuinely two-copy object that only exists in the OBDMO. Two limits are instructive. For a \emph{pure} even state, $\Delta_{ab}=\langle\gamma_a\rangle\langle\gamma_b\rangle=0$ and $\Gamma^{(s)}$ reduces to two copies of the state covariance matrix (using $\rho^2 = \rho$), recovering the usual one-body theory. For a \emph{unitary} operator $O$, instead, $\Gamma^{}_{L}=\Gamma_{R}^{}=0$ and all information resides in $\Delta$: the latter case is studied for Heisenberg-picture operators in Ref.~\cite{debertolis_sno}, of which the present construction is the extension to arbitrary, in general non-charge-conserving, mixed states.
  
@@ -154,7 +154,7 @@ Figure~\ref{fig2} extends the demonstration to two situations of direct physical
  
 \begin{figure}[t]
 	\includegraphics[width=\columnwidth]{Figs/fig3/fig3_blindstate.pdf}
-	\caption{Witness-blind non-Gaussian states. The family $\rho_\varepsilon=\rho_G+\varepsilon\Xi$ perturbs a free thermal state ($L=4$, $\beta=2$), where the operator $\Xi$ is Hermitian, even, and Hilbert-Schmidt orthogonal to the identity, every bilinear $\gamma_a \gamma_b$ and to $\rho_G$ such that the state covariance $\Gamma_{\rho_{\varepsilon}}$ is exactly unchanged (and the purity only changes at second order in $\varepsilon$). However, the double-copy version $\Gamma_{\rho_{\varepsilon}^{2}}$ is effectively modified by the perturbation. The positivity of $\rho_\varepsilon>0$ is verified throughout and is lost for larger $\varepsilon$. The purity-corrected witness remains strictly negative, $W_{\rm FAF}<0$, for all $\varepsilon$ such that $\rho_\varepsilon>0$, such that no non-Gaussianity is ever detected. The faithful measure $S_{\rm corr}(\rho_{\varepsilon})$ is steadily increasing, in accordance with the relative entropy and direct Wick violation of the four-point function which independently certifies the non-Gaussianity.}
+	\caption{Witness-blind non-Gaussian states. The family $\rho_\varepsilon=\rho_G+\varepsilon\Xi$ perturbs a free thermal state ($L=4$, $\beta=2$), where the operator $\Xi$ is Hermitian, even, and Hilbert--Schmidt orthogonal to the identity, every bilinear $\gamma_a \gamma_b$ and to $\rho_G$ such that the state covariance $\Gamma_{\rho_{\varepsilon}}$ is exactly unchanged (and the purity only changes at second order in $\varepsilon$). However, the double-copy version $\Gamma_{\rho_{\varepsilon}^{2}}$ is effectively modified by the perturbation. The positivity of $\rho_\varepsilon>0$ is verified throughout and is lost for larger $\varepsilon$. The purity-corrected witness remains strictly negative, $W_{\rm FAF}<0$, for all $\varepsilon$ such that $\rho_\varepsilon>0$, such that no non-Gaussianity is ever detected. The faithful measure $S_{\rm corr}(\rho_{\varepsilon})$ is steadily increasing, in accordance with the relative entropy and direct Wick violation of the four-point function which independently certifies the non-Gaussianity.}
 	\label{fig3}
 \end{figure}
  
@@ -178,7 +178,12 @@ the norm $\Tr(\rho^2)$ being absorbed by default since both sides are expectatio
 (iii)~\emph{Experiment.} Matchgate classical shadows \cite{zhao2021,wan2023} combined with second-order U-statistics estimate both traces from single-copy randomized measurements. Alternatively, every entry can be computed with the two-copy Bell-basis measurements of Refs.~\cite{haug2026,tarabunga2026bell}, requiring only Clifford operations.
  
 \emph{Discussion.}
-The exact algebraic characterization of even Gaussian states as defined in the left-hand side of Eq.~\eqref{eq:identity}, has been available for two decades \cite{bravyi2004,demelo2013} and was recently recast in Choi form \cite{tarabunga2026bell}. What has been missing is a formulation usable as a quantitative many-body diagnostic. The one-body reduction proved here fills this gap: a $4L\times4L$ matrix of Green's-function like traces whose spectrum is faithful at any purity of $\rho$, whose entropy is norm-equivalent to a distance, and whose eigenvectors (defining the SNOs) identify where the non-Gaussian correlations reside and provide the super-rotation that factorizes a Gaussian $\rho$, in direct analogy with the operator compression of Ref.~\cite{debertolis_sno}.
+The exact algebraic characterization of even Gaussian states as defined in the left-hand side of Eq.~\eqref{eq:identity}, has been available for two decades \cite{bravyi2004,demelo2013} and was recently recast in Choi form \cite{tarabunga2026bell}. What has been missing is a formulation usable as a quantitative many-body diagnostic. The one-body reduction proved here fills this gap: a $4L\times4L$ matrix of Green's-function like traces whose spectrum is faithful at any purity of $\rho$, whose entropy is norm-equivalent to a distance.
+
+Beyond certifying Gaussianity, the OBDMO returns the basis in which it becomes manifest. When $S_{\rm lin}(\rho)=0$ the OBDMO is a projector, $R^{2}=R$, and any orthonormal basis of $\ker R$ supplies $2L$ super-orbitals annihilating $\kket\rho$ (SM, Sec.~S2): the vectorized state thus factorizes into a product over the SNOs. Diagonalizing a $4L\times4L$ matrix therefore
+does not merely answer yes or no to a Gaussianity test, it produces the super-rotation that disentangles $\rho$. In that basis $\rho$ is fixed by the $O(L^{2})$ entries of $\Gamma_\rho$ rather than by $4^{L}$ amplitudes, and every Majorana correlator reduces to a Pfaffian, $\Tr(\rho\,\gamma_S)/\Tr\rho=\mathrm{Pf}\big(i\Gamma_\rho|_S\big)$, evaluated at polynomial cost: the state is classically tractable similar to the matchgate sense~\cite{valiant2002,terhal2002,knill2001}. The SNO spectrum accordingly interpolates between a certificate and a cost.
+$S_{\rm corr}$ measures the super-orbitals that fail to freeze, that is, the directions along which the free-fermion description breaks down. This suggests using the SNO occupations to decide which orbitals must be retained on top of a Gaussian reference, in direct analogy with the unitary operator compression of Ref.~\cite{debertolis_sno}.
+
 
 Our diagnostic detects whether $\rho$ is a Gaussian operator, not whether it lies in the convex hull of Gaussian states, the free set of the interaction resource theory \cite{tarabunga2026cov,vershynina2014}. The two differ precisely on states like $\frac{1}{2}(|00\rangle\langle 00| +|11\rangle\langle11|)$, a free mixture of Slater determinants which can be prepared without non-Gaussian operations, that is nonetheless maximally non-Gaussian in form. Accordingly $S_\mathrm{corr}$ is faithful to Gaussian forms but is not a convex resource monotone. 
  
@@ -197,7 +202,7 @@ M.D. is supported by the Slovenian Quantum Science Hub — SQUASH programme, co-
 \begin{center}\textbf{End Matter}\end{center}
 \twocolumngrid
  
-\emph{Appendix A: Proof of identity~\eqref{eq:identity}.} From Ref.~\cite{bravyi2004}, let $C=[\Lambda,\rho\otimes\rho] =\sum_a\big(\gamma_a\rho\otimes\gamma_a\rho-\rho\gamma_a\otimes\rho\gamma_a\big)$ for a Hermitian $\rho$: then $C^\dagger=-C$ such that the Hilbert-Schmidt norm reads $\|C\|_{\rm HS}^2=-\Tr(C^2)$ (we drop the subscript $\mathrm{HS}$ in the following). Expanding $C^2$ and using both the cyclic property of the trace and $\Tr(A\otimes B) =  \Tr(A)\Tr(B)$ gives:
+\emph{Appendix A: Proof of identity~\eqref{eq:identity}.} From Ref.~\cite{bravyi2004}, let $C=[\Lambda,\rho\otimes\rho] =\sum_a\big(\gamma_a\rho\otimes\gamma_a\rho-\rho\gamma_a\otimes\rho\gamma_a\big)$ for a Hermitian $\rho$: then $C^\dagger=-C$ such that the Hilbert--Schmidt norm reads $\|C\|_{\rm HS}^2=-\Tr(C^2)$ (we drop the subscript $\mathrm{HS}$ in the following). Expanding $C^2$ and using both the cyclic property of the trace and $\Tr(A\otimes B) =  \Tr(A)\Tr(B)$ gives:
 \begin{equation}
 	\Tr(C^2)=\sum\limits_{a,b=1}^{2L}\Big[\,2N^2\,\Delta^{\,2}_{ab}-S_{ab}^{\,2}-S_{ba}^{\,2}\Big],
 	\label{eq:expand}
@@ -248,372 +253,167 @@ The singular values of $\Gamma^{(s)}$ are $\nu_j =1$ at every filling (the corre
 \section{S1. Graded super-Majorana construction and conventions}
 \label{sm:s1}
  
-Operator space $\mathcal B(\mathcal H)$ with the Hilbert-Schmidt
-inner product is a $4^L$-dimensional Hilbert space, and the maps of
-Eq.~\eqref{eq:supermajo} act on it. On operators $X$ of definite
-parity $|X|\in\{0,1\}$ (with respect to
-$P=i^{L}\gamma_1\cdots\gamma_{2L}$), one verifies:
+The perator space $\mathcal B(\mathcal H)$ equipped with the Hilbert--Schmidt inner product is a $4^L$-dimensional Hilbert space, and the maps of Eq.~\eqref{eq:supermajo} act on it. For operators $O$ of definite parity $|O|\in\{0,1\}$ (with respect to $P=i^{L}\gamma_1\cdots\gamma_{2L}$), one verifies (the following coincides with the third quantization presented in Ref.~\cite{prosen2008} for even operators):\\
  
-\emph{(a) Canonical anticommutation.} Left multiplications
-anticommute among themselves because the $\gamma_a$ do; right
-multiplications satisfy
-$m_{2L+a}m_{2L+b}\kket X=i(-1)^{|X|+1}\,i(-1)^{|X|}\kket{X\gamma_b\gamma_a}
-=\kket{X\gamma_b\gamma_a}$, whence
-$\{m_{2L+a},m_{2L+b}\}\kket X=\kket{X\{\gamma_b,\gamma_a\}}
-=2\delta_{ab}\kket X$; and the parity factor produces the crossed
-anticommutation,
-$m_a m_{2L+b}\kket X=i(-1)^{|X|}\kket{\gamma_aX\gamma_b}
-=-\,m_{2L+b}m_a\kket X$,
-since $|\gamma_aX|=|X|+1$.
+\emph{(a) Canonical anticommutation.} Left multiplications anticommute among themselves because the $\gamma_a$ do. Right multiplications satisfy $m_{2L+a}m_{2L+b}\kket O=i(-1)^{|O|+1}\,i(-1)^{|O|}\kket{O\gamma_b\gamma_a} =\kket{O\gamma_b\gamma_a}$, yielding $\{m_{2L+a},m_{2L+b}\}\kket O=\kket{O\{\gamma_b,\gamma_a\}}=2\delta_{ab}\kket O$. The parity factor is important to produce the crossed left-right anticommutation: $m_a m_{2L+b}\kket O=i(-1)^{|O|}\kket{\gamma_a O \gamma_b} = -\,m_{2L+b}m_a\kket O$, since $|\gamma_aO|=|O|+1$.\\
 
-\emph{(b) Hilbert-Schmidt Hermiticity.}
-$\bbra{A}m_a\kket B=\Tr(A^\dagger\gamma_aB)
-=\Tr\big((\gamma_aA)^\dagger B\big)=\bbra{m_aA}B\rangle\!\rangle$;
-for the dressed maps,
-$\bbra A m_{2L+a}\kket B=i(-1)^{|B|}\Tr(A^\dagger B\gamma_a)$
-matches
-$\bbra{m_{2L+a}A}B\rangle\!\rangle=-i(-1)^{|A|}\Tr(\gamma_aA^\dagger B)$
-precisely on the sector $|A|=|B|+1$ where the matrix element is
-nonvanishing, using cyclicity.
+\emph{(b) Hilbert--Schmidt Hermiticity.} $\bbra{A}m_a\kket B=\Tr(A^\dagger\gamma_aB) =\Tr\big((\gamma_aA)^\dagger B\big)=\bbra{m_aA}B\rangle\!\rangle$. For the dressed Majoranas,
+$\bbra A m_{2L+a}\kket B=i(-1)^{|B|}\Tr(A^\dagger B\gamma_a)$ matches $\bbra{m_{2L+a}A}B\rangle\!\rangle=-i(-1)^{|A|}\Tr(\gamma_aA^\dagger B)$ precisely on the sector $|A|=|B|+1$ where the matrix element is nonvanishing, using cyclicity.\\
  
-\emph{(c) Covariance and occupations.} With $\{m_A\}$ a Hermitian
-Majorana family and $\kket\rho/\sqrt N$ a normalized pure state, the
-matrix $\Gamma^{(s)}$ of Eq.~\eqref{eq:gammas} is real and
-antisymmetric whenever a global phase convention renders $G$ real;
-for time-reversal-symmetric $\rho$ this is automatic, and in
-general the singular values $\nu_j$ of $\Gamma^{(s)}$ are the
-convention-independent content, with
-$\Tr(GG^{T})$ appearing in both members of
-identity~\eqref{eq:identity} with the same convention.
-\tocheck{one careful paragraph here: complex Hermitian $G$, choice of
-phase in $m_{2L+a}$, and why $\nu_j\in[0,1]$ (purity of
-$\kket\rho$).}
-The Hermitian one-body density matrix is
-$R=\tfrac12(\mathds{1}_{4L}+i\,\Gamma^{(s)})$ in the basis where
-$\Gamma^{(s)}$ is real antisymmetric \tocheck{fix the precise pairing
-convention used in the code}, with eigenvalues
-$n^\pm_j=(1\pm\nu_j)/2$, each doubly paired; the eigenvectors define
-the natural super-orbitals.
- 
-\emph{(d) Relation to third quantization.} The construction
-coincides with the $4L$ Majorana maps of Ref.~\cite{prosen2008}
-restricted to the even sector; odd operators are accommodated by the
-standard auxiliary-mode extension.
+\emph{(c) Covariance and occupations.} With $\{m_A\}$ a Hermitian Majorana family and $\kket\rho/\sqrt N$ a normalized pure state, the matrix $\Gamma^{(s)}$ of Eq.~\eqref{eq:gammas} is real and antisymmetric whenever a global phase convention renders $\Delta$ real. For time-reversal-symmetric $\rho$ this is automatic, and in general the singular values $\nu_j$ of $\Gamma^{(s)}$ are the convention-independent content, with $\Tr(\Delta\Delta^{T})$ appearing in both members of identity~\eqref{eq:identity} with the same convention. The Hermitian one-body density matrix of operators (OBDMO) is $R=\tfrac12(\mathds{1}_{4L}+i\,\Gamma^{(s)})$ in the basis where $\Gamma^{(s)}$ is real antisymmetric with eigenvalues $n^\pm_j=(1\pm\nu_j)/2$, each doubly paired, see S2, and eigenvectors define the super natural orbitals (SNOs).
  
 \section{S2. Alternative proof of the theorem}
-\label{sm:s2}
+\label{sm:s2}% 
 
-\tocheck{We're here}
+\emph{Self-contained alternative for (ii)$\Rightarrow$(iv).} We give the argument in five steps, using neither positivity, nor normalization, nor particle-number conservation of $\rho$. Throughout, we label the normalized vectorized density matrix by $\kket\psi=\kket\rho/\sqrt N$, where $N=\Tr(\rho^2)=\bbrakket{\rho}{\rho}$ is the squared Hilbert--Schmidt norm, so that $\kket\rho$ is subnormalized while $\kket\psi$ is a \emph{pure} state of the $4L$-Majorana super-system for any $\rho$.
 
-\emph{Self-contained alternative for (ii)$\Rightarrow$(iv).} We give the argument in four steps, none of which uses positivity, normalization, or particle-number conservation of $\rho$, and is based on the factorization of $\rho$ in the  \emph{super natural orbitals} (SNO) basis. Throughout, we use the normalized $\kket\psi = \kket\rho/\sqrt N$ with $N=\Tr(\rho^2)$, which is a \emph{pure} state of the $4L$-Majorana doubled system for any $\rho$: this is the only place where purity is needed, and it is obtained by definition.
+\emph{(a) Super-orbitals from the OBDMO.} From the real antisymmetric super-covariance matrix $\Gamma^{(s)}$, we obtain the Hermitian OBDMO as $R=\tfrac12(\mathds 1_{4L}+i\,\Gamma^{(s)})$. Let its spectral decomposition read:
+\begin{equation}
+	R\,\phi_\alpha=n_\alpha\,\phi_\alpha,
+	\qquad
+	\bbrakket{\phi_\alpha}{\phi_\beta}=\delta_{\alpha\beta},
+	\qquad \alpha=1,\dots,4L.
+	\label{eq:Rdiag}
+\end{equation}
+Each eigenvector defines a super natural orbital (SNO), a linear combination of the super-Majorana modes of Eq.~\eqref{eq:supermajo}:
+\begin{equation}
+	q_\alpha=\frac{1}{\sqrt2}\sum_{i=1}^{4L}(\phi_\alpha)_i \,m_i ,
+	\label{eq:sno}
+\end{equation}
+% FIX: summation index changed j -> i, since j is reused below for the kernel basis.
+and $\{m_i,m_j\}=2\delta_{ij}$ together with Eq.~\eqref{eq:Rdiag} give:
+\begin{equation}
+	\{q_\alpha,q^\dagger_\beta\}
+	=\bbrakket{\phi_\beta}{\phi_\alpha}=\delta_{\alpha\beta},
+	\qquad
+	\{q_\alpha,q_\beta\}=\phi^{T}_\alpha\phi_\beta .
+	\label{eq:car}
+\end{equation}
+Note that the second relation is bilinear and is not controlled by the orthonormality in \eqref{eq:Rdiag}, but is fixed below by \eqref{eq:phsym}. Using $m_i m_j=\delta_{ij}+\tfrac12[m_i,m_j]$, the two-point function is $\bbra\psi m_im_j\kket\psi=\delta_{ij}+i\Gamma^{(s)}_{ij}=2R_{ij}$, such that:
+\begin{equation}
+	n_\alpha=\bbra{\psi}q^\dagger_\alpha q^{}_\alpha\kket{\psi}
+	=\phi^\dagger_\alpha R\,\phi_\alpha^{} .
+	\label{eq:occ}
+\end{equation}
+The eigenvalues of the OBDMO thus correspond to the occupations of the super-modes built from its eigenvectors (the SNOs), and the construction is a rotation among super-orbitals. Reality of $\Gamma^{(s)}$ further gives the conjugation symmetry:
+\begin{equation}
+	R^{*}=\mathds 1_{4L}-R ,
+	\label{eq:phsym}
+\end{equation}
+so $R\phi=n\phi$ implies $R\phi^{*}=(1-n)\phi^{*}$: eigenvectors of $R$ come in conjugate pairs with $q_{\bar\alpha}=q^\dagger_\alpha$, the $4L$ eigenvalues pair as $n^{\pm}_j=(1\pm\nu_j)/2$ with $\nu_j=|1-2n_j|$, and thus only $2L$ orbitals are independent.
 
-\emph{(a) Normal form and super-orbitals.} $\Gamma^{(s)}$ is a real antisymmetric matrix, such that it can be put in a Williamson normal form using $O\in SO(4L)$:
+\emph{(b) Linear entropy as a deviation from Wick's theorem.} % FIX: typo "deviantion".
+From $\{q_\alpha,q^\dagger_\alpha\}=1$ and \eqref{eq:occ}, we write the occupations as norms:
 \begin{equation}
-  O\,\Gamma^{(s)}O^{T}
-  =\bigoplus_{j=1}^{2L}\begin{pmatrix}0&\nu_j\\-\nu_j&0\end{pmatrix},
-  \qquad \nu_j\in[0,1].
-  \label{eq:williamson}
+	n_\alpha=\big\|q_\alpha\kket\psi\big\|^{2}_{\rm HS},
+	\qquad
+	1-n_\alpha=\big\|q^\dagger_\alpha\kket\psi\big\|^{2}_{\rm HS},
+	\label{eq:norms}
 \end{equation}
-The orthogonal matrix $O$ can be used to \emph{rotate} the super-majoranas $\tilde m_i^{}=\sum_j O_{ij}m_j$, which obey the same algebra $\{\tilde m_i,\tilde m_j\}=2\delta_{ij}$, and through which we can define the $2L$ SNOs:
+so $n_\alpha\in[0,1]$ and the summand of the linear entropy factorizes,
 \begin{equation}
-  q_j=\tfrac12\big(\tilde m_{2j-1}+i\,\tilde m_{2j}\big),
-  \qquad
-  \{q_j,q^\dagger_k\}=\delta_{jk},\quad\{q_j,q_k\}=0,
-  \label{eq:sno}
+	n_\alpha(1-n_\alpha)
+	=\big\|q_\alpha\kket\psi\big\|^{2}\,\big\|q^\dagger_\alpha\kket\psi\big\|^{2}
+	\;\ge\;\big|\bbra{\psi}(q^\dagger_\alpha)^{2}\kket{\psi}\big|^{2}=0 ,
+	\label{eq:defect}
 \end{equation}
-satisfy, using
-$q^\dagger_jq_j=\tfrac12+\tfrac{i}{4}[\tilde m_{2j-1},\tilde m_{2j}]$
-and \eqref{eq:youla},
+the inequality being Cauchy--Schwarz for the pair $\big(q_\alpha\kket\psi,\;q^\dagger_\alpha\kket\psi\big)$, whose inner product vanishes identically by fermionic nilpotency (Pauli principle) $(q^\dagger_\alpha)^2=0$. Each term of $S_{\rm lin}=\Tr (R)-\Tr (R^{2})=\sum_\alpha n_\alpha(1-n_\alpha)$ is therefore exactly the Cauchy--Schwarz defect, and $S_{\rm lin}=0$ forces the saturation of the inequality, meaning that one of the two factors vanishes:
 \begin{equation}
-  n_j\equiv\bbra{\psi}q^\dagger_jq_j\kket{\psi}=\frac{1-\nu_j}{2},
-  \qquad
-  \bbra{\psi}q^{}_jq^\dagger_j\kket{\psi}=\frac{1+\nu_j}{2},
-  \label{eq:occ}
+	S_{\rm lin}(\rho)=0
+	\;\Leftrightarrow\;
+	n_\alpha\in\{0,1\}\ \ \forall\alpha
+	\;\Leftrightarrow\;
+	R^{2}=R ,
+	\label{eq:eigen}
 \end{equation}
-which are the $4L$ eigenvalues $n^{\pm}_j$ of
-$R=\tfrac12(\mathds 1_{4L}+i\Gamma^{(s)})$. In particular
-$S_{\rm lin}=\tfrac12\sum_j(1-\nu_j^2)=2\sum_j n_j(1-n_j)$.
+with $q_\alpha\kket\rho=0$ when $n_\alpha=0$ (empty SNO) and $q^\dagger_\alpha\kket\rho=0$ when $n_\alpha=1$ (filled SNO). Equivalently $(\Gamma^{(s)})^{2}=-\mathds 1_{4L}$, which together with the purity of the vectorized state is Wick's theorem in super-space. Purity enters exactly here: \eqref{eq:norms} converts a spectral statement into the vanishing of a vector, and for a mixed state the same defect would merely register mixedness. Vectorization removes this obstruction at no cost, since $\kket\rho$ is pure for every $\rho$.
 
-\emph{(b) Saturation of Cauchy--Schwarz.} Write
-$P_j=q^\dagger_jq_j$, a Hermitian projector, $P_j^\dagger=P_j=P_j^2$.
-We use the Cauchy--Schwarz inequality in the Hilbert--Schmidt space
-$\mathcal B(\mathcal H)$: for any $\kket u,\kket v$,
+\emph{(c) SNOs and $\kket\rho$ factorization.} By Eq.~\eqref{eq:eigen}, $R$ is an orthogonal projector, of rank $2L$ by the particle--hole pairing of Eq.~\eqref{eq:phsym}. Let $\{\phi_j\}_{j=1}^{2L}$ be any orthonormal basis of $\ker R$: then $n_j=0$ and \eqref{eq:norms} gives at once
 \begin{equation}
-  \big|\bbrakket{u}{v}\big|^{2}\;\le\;\bbrakket{u}{u}\,\bbrakket{v}{v},
-  \label{eq:cs}
+	q_j^{}\kket\rho=0,\qquad j=1,\dots,2L .
+	\label{eq:vac}
 \end{equation}
-with equality \emph{iff} $\kket u$ and $\kket v$ are linearly
-dependent.
+% FIX: index made consistent (j throughout, was alpha in the displayed equation).
+The kernel of the OBDMO is thus the space of annihilators of $\kket\rho$. The remaining anticommutator in \eqref{eq:car} vanishes automatically, $\{q_j,q_k\}=\bbrakket{\phi^{*}_j}{\phi_k}=0$, since by \eqref{eq:phsym} the conjugate $\phi^{*}_j$ is an eigenvector of $R$ with eigenvalue $1-n_j=1$, hence orthogonal to $\ker R$. % FIX: phi* is an eigenvector of R (eigenvalue 1-n), not "of R*"; and indices matched.
+A basis need only be chosen with care in the degenerate sector $n=\tfrac12$, which is absent here. The $q_j$ are therefore $2L$ canonical annihilation operators, and \eqref{eq:vac} states that $\kket\rho$ is their vacuum: in the super-orbital basis given by $\ker R$, the vectorized state factorizes as
+\begin{equation}
+	\kket\rho=\bigotimes_{j=1}^{2L}\kket{0_j},
+	\label{eq:factorized}
+\end{equation}
+one empty mode per super-orbital. This is the announced factorization, and the kernel of the OBDMO is precisely what produces it. When the operator is Gaussian all SNOs are frozen, but nothing prevents a non-Gaussian density matrix from having a subset of frozen SNOs with $n_\alpha\in\{0,1\}$: the OBDMO then still identifies, and factors out, the Gaussian directions of an otherwise non-Gaussian state. It is also the statement of practical interest: once $\ker R$ is known, $\rho$ is specified by one-body data alone.
 
-\emph{(b.1) The occupations are bounded.} Apply \eqref{eq:cs} to
-$\kket u=\kket\psi$ (normalized) and $\kket v=P_j\kket\psi$. Using
-$P_j^\dagger P_j=P_j^2=P_j$ one has
-$\bbrakket{v}{v}=\bbra\psi P_j\kket\psi=n_j$ and
-$\bbrakket{u}{v}=n_j$, so \eqref{eq:cs} reads
+\emph{(d) Operator-state correspondence and closure.} It remains to convert Eq.~\eqref{eq:factorized}, a statement about $\kket\rho$, into one about $\rho$. We introduce the super-fermions built from the super-Majoranas:
 \begin{equation}
-  n_j^{2}\;\le\;n_j
-  \qquad\Longleftrightarrow\qquad
-  n_j\in[0,1],
-  \label{eq:nbound}
+	f^{}_a = \tfrac12(m_a+i\,m_{2L+a}),  \qquad  f^{\dagger}_a = \tfrac12(m_a-i\,m_{2L+a}),
+	\label{eq:superf}
 \end{equation}
-which derives, rather than assumes, the range of the SNO occupations
-quoted in (i)$\Leftrightarrow$(ii), and hence $\nu_j\in[0,1]$ in
-\eqref{eq:youla}.
+with $\{f_a,f^\dagger_b\}=\delta_{ab}$. For a sequence $T=(a_1,\dots,a_k)$ of distinct indices in $\{1,\dots,2L\}$ we write $\gamma^{}_T=\gamma_{a_1}\cdots\gamma_{a_k}$ and $f^\dagger_T=f^\dagger_{a_1}\cdots f^\dagger_{a_k}$, with $\gamma^{}_\emptyset=\mathds 1$. Taking $T$ in increasing order, the $4^{L}$ possible Majorana modes $\gamma^{}_T$ form a basis of the operator space. From Eq.~\eqref{eq:supermajo}, the action of \eqref{eq:superf} on an operator $O$ of definite parity $|O|$ reads
+\begin{equation}
+	f^{}_a\kket O=\tfrac12\big[\kket{\gamma_a O}-(-1)^{|O|}\kket{O\gamma_a}\big],
+	\qquad
+	f^{\dagger}_a\kket O=\tfrac12\big[\kket{\gamma_a O}+(-1)^{|O|}\kket{O\gamma_a}\big],
+	\label{eq:fparity}
+\end{equation}
+reducing for even parity $O$ to $f_a\kket O=\tfrac12\kket{[\gamma_a,O]}$ and $f^\dagger_a\kket O=\tfrac12\kket{\{\gamma_a,O\}}$. In particular $f_a\kket{\mathds 1}=0$: the identity operator is the super-vacuum. The parity factor in \eqref{eq:fparity} must be kept, since the induction below passes through odd monomials.
 
-\emph{(b.2) The defect is the linear entropy.} Define the
-Cauchy--Schwarz defect of the pair $(\kket\psi,P_j\kket\psi)$,
+The Fock structure then follows: for every $T$,
 \begin{equation}
-  \delta_j\;\equiv\;\bbrakket{u}{u}\bbrakket{v}{v}-\big|\bbrakket{u}{v}\big|^{2}
-  \;=\;n_j-n_j^{2}\;=\;n_j(1-n_j)\;\ge\;0 .
-  \label{eq:defect}
+	f^\dagger_T\kket{\mathds 1}=\kket{\gamma_T} .
+	\label{eq:fockdict}
 \end{equation}
-Comparing with \eqref{eq:occ}, $\delta_j=\tfrac14(1-\nu_j^{2})$, so
-that
+The proof is by induction on $k=|T|$. For $T=\emptyset$ both sides are $\kket{\mathds 1}$. Assuming \eqref{eq:fockdict} for $T$ with $|T|=k$ and taking $a\notin T$, the operator $\gamma_a$ anticommutes with each of the $k$ distinct factors of $\gamma^{}_T$, so $\gamma^{}_T\gamma^{}_a=(-1)^{k}\gamma^{}_a\gamma^{}_T$, while $|\gamma^{}_T|=k \bmod 2$. Hence \eqref{eq:fparity} gives:
 \begin{equation}
-  S_{\rm lin}(\rho)=\sum_{\alpha=1}^{4L}n_\alpha(1-n_\alpha)
-  =2\sum_{j=1}^{2L}\delta_j .
-  \label{eq:slindefect}
+	f^\dagger_a\kket{\gamma_T^{}}
+	=\tfrac12\kket{\gamma^{}_a\gamma^{}_T+(-1)^{k}\gamma^{}_T\gamma^{}_a}
+	=\tfrac12\kket{\gamma^{}_a\gamma^{}_T+(-1)^{2k}\gamma^{}_a\gamma^{}_T}
+	=\kket{\gamma^{}_a\gamma^{}_T},
+	\label{eq:induction}
 \end{equation}
-The linear correlation entropy is therefore, literally, the total
-failure of Cauchy--Schwarz to saturate over the $2L$ super-orbitals.
-Since $\kket u$ is normalized, the standard geometric form of the
-defect is the squared distance from $\kket v$ to the ray of
-$\kket u$,
-\begin{equation}
-  \delta_j=\big\|\,P_j\kket\psi-n_j\kket\psi\,\big\|^{2}_{\rm HS}
-  =\big\|\,(P_j-n_j)\kket\psi\,\big\|^{2}_{\rm HS}
-  =\mathrm{Var}_\psi(P_j),
-  \label{eq:variance}
-\end{equation}
-i.e.\ the fluctuation of the one-body observable $P_j$ in the state
-$\kket\psi$.
+which is \eqref{eq:fockdict} for the sequence $(a,T)$. The parity factor carried by the Klein-dressed map $m_{2L+a}$ thus cancels the reordering sign exactly, and the dictionary holds uniformly in both parity sectors. $(f^\dagger_a)^2=0$ handles the case of repeated indices.
 
-\emph{(b.3) Saturation and its consequence.} Because $\delta_j\ge0$
-term by term, $S_{\rm lin}=0$ forces \emph{simultaneous} saturation,
-$\delta_j=0$ for every $j$. By the equality condition of
-\eqref{eq:cs}, $P_j\kket\psi=\lambda_j\kket\psi$ for some
-$\lambda_j\in\mathbb C$; applying $P_j$ once more and using
-$P_j^2=P_j$ gives $\lambda_j^2=\lambda_j$, and pairing with
-$\bbra\psi$ gives $\lambda_j=n_j$. Hence
+Equation~\eqref{eq:fockdict} is the operator-state correspondence in explicit form: the Majorana monomials are the Fock basis of the super-system built on the vacuum $\kket{\mathds 1}$, so that a decomposition of $\rho$ in operator space is equivalent to the decomposition of its vectorized form in the doubled-Fock-space:
 \begin{equation}
-  S_{\rm lin}(\rho)=0
-  \;\Longleftrightarrow\;
-  \nu_j=1\ \forall j
-  \;\Longleftrightarrow\;
-  P_j\kket\psi=n_j\kket\psi,\quad n_j\in\{0,1\}\ \forall j.
-  \label{eq:eigen}
+	\rho=\sum_T c^{}_T\,\gamma^{}_T
+	\quad\Leftrightarrow\quad
+	\kket\rho=\sum_T c^{}_T\,f^\dagger_T\kket{\mathds 1}.
+	\label{eq:samecoeff}
 \end{equation}
-Equivalently $(\Gamma^{(s)})^{2}=-\mathds 1_{4L}$, i.e.\ $R^2=R$: the
-one-body matrix is a projector, which is Wick's theorem in
-super-space.
+Both representations carry identical coefficients, evenness of $\rho$ corresponding to the even super-parity sector. This is what makes the doubled-space result descend: a property of the amplitudes of $\kket\rho$ is exactly a property of the Majorana expansion of $\rho$.
 
-\emph{(b.4) Factorized form of the defect.} It is useful to record the
-form of $\delta_j$ that feeds directly into step~(c). From
-$\{q_j,q^\dagger_j\}=1$,
-\begin{equation}
-  n_j=\big\|q_j\kket\psi\big\|^{2}_{\rm HS},
-  \qquad
-  1-n_j=\big\|q^\dagger_j\kket\psi\big\|^{2}_{\rm HS},
-  \label{eq:norms}
-\end{equation}
-so the defect \emph{factorizes},
-$\delta_j=\|q_j\kket\psi\|^2\,\|q^\dagger_j\kket\psi\|^2$. This is
-again \eqref{eq:cs}, now applied to the pair
-$\kket u=q_j\kket\psi$, $\kket v=q^\dagger_j\kket\psi$, whose inner
-product vanishes identically by fermionic nilpotency,
-$\bbrakket{u}{v}=\bbra\psi (q^\dagger_j)^2\kket\psi=0$; the
-nontrivial input here is the nilpotency, the inequality itself being
-degenerate. Saturation then means that one of the two factors
-vanishes,
-\begin{equation}
-  \delta_j=0
-  \qquad\Longleftrightarrow\qquad
-  q_j\kket\rho=0
-  \quad\text{or}\quad
-  q^\dagger_j\kket\rho=0,
-  \label{eq:annih}
-\end{equation}
-which is exactly the quasiparticle-vacuum condition used below, with
-the two alternatives corresponding to $n_j=0$ and $n_j=1$.
+{\hfill $\square$} \\
 
-\emph{(b.5) Where purity enters.} The equality condition of
-\eqref{eq:cs} yields a \emph{rank-one} conclusion --- the state lies
-on a single ray --- and such a conclusion is informative only if the
-state is itself rank one. This is the precise sense in which the
-construction is needed: for a mixed $\rho$, the single-copy
-occupations obey \eqref{eq:defect} with $\delta_j>0$ generically
-\emph{even when $\rho$ is Gaussian} [Appendix~B(i): a thermal mode at
-filling $f$ has $\delta=f(1-f)>0$], so the single-copy defect
-diagnoses mixedness rather than non-Gaussianity. Vectorization
-removes the obstruction at no cost, since $\kket\rho/\sqrt N$ is pure
-for every $\rho$ whatsoever, and \eqref{eq:annih} may then be read as
-a statement about $\rho$ itself.
+We easily can show that this framework recovers the usual properties of Gaussian states, such as Wick's theorem. Writing $q_j=\sum_a(u_{ja}f_a+v_{ja}f^\dagger_a)$, with $u=\tfrac1{\sqrt2}(\phi^{(L)}-i\,\phi^{(R)})$ and $v=\tfrac1{\sqrt2}(\phi^{(L)}+i\,\phi^{(R)})$ read off from the two halves of the eigenvectors in Eq.~\eqref{eq:sno}, and multiplying the $2L$ conditions \eqref{eq:vac} by $u^{-1}$, they are equivalent to the single relation:
+\begin{equation}
+	f_a\kket\rho=\sum_{b}Z_{ab}\,f^\dagger_b\kket\rho,
+	\qquad
+	Z=-\,u^{-1}v=-Z^{T},
+	\label{eq:pairing}
+\end{equation}
+the antisymmetry following from $uv^{T}+vu^{T}=0$. Inserting \eqref{eq:pairing} into $c^{}_T=2^{-L}\bbra{\mathds 1}f_{a_k}\cdots f_{a_1}\kket\rho$ and anticommuting the resulting $f^\dagger_b$ to the left, where $\bbra{\mathds 1}f^\dagger_b=0$, each contraction $\{f_{a_i},f^\dagger_b\}=\delta_{a_ib}$ contributes once, giving the Pfaffian expansion along the first row, $c^{}_T=\sum_{i\geq2}(-1)^{i}Z_{a_1a_i}c^{}_{T\setminus\{a_1,a_i\}}$, hence $c^{}_T/c_\emptyset=\mathrm{Pf}(Z|_T)$. The matrix $Z$ is fixed by the case $|T|=2$: with $c_{ab}=\Tr(\gamma_b\gamma_a\rho)/2^{L}$ and $\Gamma_{ab}=-i\Tr(\rho\gamma_a\gamma_b)$ for $a\neq b$, one finds $Z_{ab}=-i(\Gamma_\rho)_{ab}$, so that by \eqref{eq:samecoeff}
+\begin{equation}
+	\frac{\Tr(\rho\,\gamma_T)}{\Tr(\rho)}=\mathrm{Pf}\big(i\Gamma_\rho|_T\big),
+	\label{eq:pfaff}
+\end{equation}
+which is Wick's theorem for $\rho$, i.e.\ item~(iv). The pair matrix of the doubled state is thus nothing but the single-copy covariance matrix.
 
-\emph{(b.6) Stability.} Nothing above requires exact saturation.
-Summing \eqref{eq:variance} over $j$ and using \eqref{eq:slindefect},
-\begin{equation}
-  \sum_{j=1}^{2L}\big\|(P_j-n_j)\kket\psi\big\|^{2}_{\rm HS}
-  =\tfrac12\,S_{\rm lin}(\rho),
-  \label{eq:stability}
-\end{equation}
-so $S_{\rm lin}$ controls the aggregate failure of $\kket\rho$ to be a
-joint eigenvector of the super-orbital number operators, which is the
-qualitative content of the distance bound~\eqref{eq:distance}.
+Three remarks close the argument. 
 
-\emph{(c) Quasiparticle vacuum and BCS form.} The $2L$ operators
-$\{P_j\}$ commute and generate a maximal abelian algebra: their joint
-eigenspaces are the Fock states $\kket{n_1\ldots n_{2L}}$ of the modes
-\eqref{eq:sno}, of which there are $2^{2L}=4^{L}=\dim\mathcal
-B(\mathcal H)$, so each is one dimensional. By \eqref{eq:eigen},
-$\kket\psi$ is therefore a single Fock ray. Relabelling
-$q_j\leftrightarrow q^\dagger_j$ on the modes with $n_j=1$ (a
-particle--hole transformation, which preserves the algebra
-\eqref{eq:sno}) we may take all $n_j=0$, so that
-\begin{equation}
-  q_j\kket\rho=0,\qquad j=1,\dots,2L,
-  \label{eq:vac}
-\end{equation}
-i.e.\ $\kket\rho$ is the vacuum of the SNOs. Writing
-\eqref{eq:sno} in terms of the super-fermions $f_a$ of step~(d),
-$q_j=\sum_a(u_{ja}f_a+v_{ja}f^\dagger_a)$, condition \eqref{eq:vac} is
-Thouless' theorem: $\kket\rho$ is the BCS-type pair condensate
-\begin{equation}
-  \kket\rho\;\propto\;
-  \exp\Big(\tfrac12\sum_{a,b}Z_{ab}f^\dagger_af^\dagger_b\Big)\kket{\mathds 1},
-  \qquad Z=-\,(u^{-1}v)^{*}=-Z^{T},
-  \label{eq:bcs}
-\end{equation}
-a product state over the $2L$ super-orbitals. The inversion of $u$ is
-unobstructed here: the overlap with the reference state is
-$\bbrakket{\mathds 1}{\rho}=\Tr\rho\neq0$ for a density matrix, so
-$\kket\rho$ never lies in the measure-zero set requiring a preliminary
-mode flip.
+(i) The explicit forms of a Gaussian $\rho$ are recovered as usual and are not needed here: \eqref{eq:pairing} integrates to the pair condensate $\kket\rho\propto\exp\big(\tfrac12\sum_{ab}Z_{ab}f^\dagger_af^\dagger_b\big)\kket{\mathds 1}$, the fermionic thermofield double, and \eqref{eq:pfaff} is equivalent to $\rho\propto\exp\big(\tfrac{i}{4}\sum_{ab}h_{ab}\gamma_a\gamma_b\big)$ with $\Gamma_\rho=i\tanh(ih/2)$. Both representations are standard for Gaussian states~\cite{prosen2008,bravyi2004} and computable from $\Gamma_\rho$ alone. Note that $Z\neq\tfrac{i}{2}h$: the two agree only to linear order, since $f^\dagger_a$ is nilpotent while $\gamma_a^{2}=+1$.
 
-\emph{(d) Descent to $\rho$.} It remains to convert
-\eqref{eq:bcs} into a statement about $\rho$ itself. Define from the
-super-Majoranas of Eq.~\eqref{eq:supermajo}
-\begin{equation}
-  f_a=\tfrac12\big(m_a+i\,m_{2L+a}\big),
-  \qquad a=1,\dots,2L,
-  \label{eq:superf}
-\end{equation}
-so that $\{f_a,f^\dagger_b\}=\delta_{ab}$ and, acting on an even
-operator $O$,
-$f_a\kket O=\tfrac12\kket{[\gamma_a,O]}$ and
-$f^\dagger_a\kket O=\tfrac12\kket{\{\gamma_a,O\}}$. Then
-$f_a\kket{\mathds 1}=0$ for all $a$: the identity operator is the
-super-vacuum. Moreover, for pairwise distinct $a_1,\dots,a_k$,
-\begin{equation}
-  f^\dagger_{a_1}\cdots f^\dagger_{a_k}\kket{\mathds 1}
-  =\kket{\gamma_{a_1}\cdots\gamma_{a_k}},
-  \label{eq:fockdict}
-\end{equation}
-by induction: if $a\notin T$ and $|T|=k$ then
-$\gamma_T\gamma_a=(-1)^{k}\gamma_a\gamma_T$, so
-$f^\dagger_a\kket{\gamma_T}
-=\tfrac12\kket{\gamma_a\gamma_T+(-1)^{k}\gamma_T\gamma_a}
-=\kket{\gamma_a\gamma_T}$, while $(f^\dagger_a)^2=0$ handles $a\in T$.
-Equation~\eqref{eq:fockdict} is the operator--state correspondence in
-explicit form: the $4^L$ Majorana monomials $\gamma_S$ \emph{are} the
-Fock basis of the super-system, so the expansion
-$\rho=\sum_{S}c_S\,\gamma_S$ and the Fock expansion
-$\kket\rho=\sum_S c_S\kket S$ carry \emph{identical} coefficients, and
-evenness of $\rho$ is the even super-parity sector.
+ (ii) The inversion of $u$ requires $\bbrakket{\mathds 1}{\rho}=\Tr(\rho)\neq0$, equivalently $\det(u)=(\Tr(\rho)/2^{L})^{2}\neq0$, which holds for any density matrix. For a general even operator with $\Tr(O)=0$, such as the Gaussian unitary $\gamma_1\gamma_2$, one expands instead around $\kket{\gamma^{}_T}$ for any $T$ with $c^{}_T\neq0$, i.e.\ after the particle-hole flip $f_a\leftrightarrow f^\dagger_a$ on $a\in T$. Steps~(a)-(c) are unaffected. 
 
-Expanding \eqref{eq:bcs} with \eqref{eq:fockdict}, each pair
-$f^\dagger_af^\dagger_b$ creates the monomial $\gamma_a\gamma_b$, so
-the Fock amplitudes of $\kket\rho$ and the Majorana coefficients of
-$\rho$ are one and the same Pfaffian family,
-\begin{equation}
-  \frac{c_S}{c_\emptyset}=\mathrm{Pf}\big(Z|_S\big),
-  \qquad S\subseteq\{1,\dots,2L\},\ |S|\ \text{even}.
-  \label{eq:pfaff}
-\end{equation}
-The pair matrix $Z$ is not a free parameter. Taking $|S|=2$ in
-\eqref{eq:pfaff} and using
-$c_{ab}=\Tr(\gamma_b\gamma_a\rho)/2^{L}$ together with
-$\Gamma_{ab}=-i\Tr(\rho\,\gamma_a\gamma_b)$ for $a\neq b$,
-\begin{equation}
-  Z_{ab}=\frac{c_{ab}}{c_\emptyset}
-  =-\frac{\Tr(\rho\,\gamma_a\gamma_b)}{\Tr\rho}
-  =-i\,(\Gamma_\rho)_{ab},
-  \label{eq:zgamma}
-\end{equation}
-so that $Z=-i\,\Gamma_\rho$ and \eqref{eq:pfaff} is precisely Wick's
-theorem,
-$\Tr(\rho\,\gamma_S)/\Tr\rho=\mathrm{Pf}\big(i\Gamma_\rho|_S\big)$:
-$\rho$ is a fermionic Gaussian operator in the sense of item~(iv).
+(iii) Item~(iv) is understood throughout as the closure of the Gaussian family, which adjoins the rank-deficient limits ($h$ divergent, $\rho$ not of full rank): this is what the equivalence with~(i) requires, the set $\{\mathrm{spec}\,R\subset\{0,1\}\}$ being closed. We stress once more that neither the exponential nor the factorized form \eqref{eq:factorized} is stable under convex mixing, a mixture of Gaussian states being generically non-Gaussian [Appendix~B(ii)].
 
-It is this Pfaffian condition, and not an exponential ansatz, that
-carries the content; the familiar exponential form follows from it,
-but with a generator that must be distinguished from $Z$. Writing
-\begin{equation}
-  \rho=\frac1{\mathcal Z}
-  \exp\Big(\frac{i}{4}\sum_{a,b}h_{ab}\,\gamma_a\gamma_b\Big),
-  \qquad h=-h^{T}\in\mathbb R^{2L\times2L},
-  \label{eq:gaussop}
-\end{equation}
-and bringing $h$ to canonical form
-$h=O^{T}\big(\bigoplus_j\varepsilon_j\,\mathcal J\big)O$ with
-$\mathcal J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
-and $O\in SO(2L)$, the state factorizes over the corresponding modes
-and each block contributes
-$\Gamma_\rho\big|_j=-\tanh(\varepsilon_j/2)\,\mathcal J$. As matrix
-functions,
-\begin{equation}
-  \Gamma_\rho=i\tanh\!\big(ih/2\big),
-  \qquad
-  Z=\tanh\!\big(ih/2\big),
-  \qquad
-  h=-2i\,\mathrm{artanh}\,Z .
-  \label{eq:htanh}
-\end{equation}
-In particular $Z$ and $\tfrac{i}{2}h$ agree only to linear order, so
-$Z$ may not be substituted for the generator in \eqref{eq:gaussop}.
-The inversion in \eqref{eq:htanh} is defined iff every canonical value
-of $\Gamma_\rho$ has modulus $<1$, i.e.\ iff $\rho$ has full rank; the
-unit-modulus cases are the limits $\varepsilon_j\to\mp\infty$, which
-is the closure invoked in the remark below. The eigenvectors of $R$
-used in step~(a) supply, in
-addition, the explicit super-rotation $O$ that factorizes $\rho$,
-making the criterion basis-constructive.
-
-\emph{Remark (on the definition of Gaussianity).} Steps (c)--(d) use
-``product state in a rotated basis'' as the operative definition, and
-it is worth recording in what sense this is legitimate. For a
-\emph{pure} state the equivalence is exact: $\ket\psi$ is Gaussian iff
-it is a Slater determinant or BCS quasiparticle vacuum in some
-Bogoliubov-rotated single-particle basis, iff it is annihilated by $L$
-independent linear combinations of the Majoranas, iff $\Gamma^2=-\mathds 1$.
-This is the version used above, and it applies because $\kket\rho$ is
-pure for every $\rho$. For a \emph{mixed} $\rho$ the corresponding
-statement is that $\rho$ factorizes over the normal modes of
-$\Gamma_\rho$, $\rho=\bigotimes_j\rho_j$ with $\rho_j$ an arbitrary
-single-mode state [cf.\ Eq.~\eqref{eq:singlemode}], the rotation again
-being a Bogoliubov and not merely an orbital transformation. Two
-caveats attach to this reading. (1) It is not stable under convex
-mixing: a mixture of Gaussian states is generically non-Gaussian, as
-the parity cat of Appendix~B(ii) shows, where a mixture of two
-Gaussian projectors attains the maximal $S_{\rm corr}=4\ln 2$. (2) The
-exponential form \eqref{eq:gaussop} does not by itself define a closed
-set; item~(iv) is understood throughout as the closure, which adjoins
-the rank-deficient limits (pure Gaussian projectors, singular
-covariance matrices, occupations $f_j\in\{0,1\}$). On that closed set
-the exponential and factorized characterizations coincide, and the
-spectral condition $\mathrm{spec}\,R\subset\{0,1\}$ is manifestly
-closed, which is what makes the implication (iv)$\Rightarrow$(i)
-below go through without further hypotheses.
- 
 \section{S3. Construction of witness-blind states}
 \label{sm:s3}
  
-We consider $\rho_G$ to be a full-rank Gaussian state (here the free $t$-$V$ chin for $V=0$, at $L=4$, $\beta=2$. We choose a Hermitian weight-four Majorana operator, here $\Xi_0\propto\gamma_1\gamma_2\gamma_3\gamma_6+{\rm h.c.}$, and Hilbert-Schmidt-orthogonalize it against the span of $\{\mathds{1}\}\cup\{\gamma_a\gamma_b\}_{a<b}\cup\{\rho_G\}$ with a Gram-Schmidt procedure, and we normalize $\|\Xi\|_{\rm HS}=1$. The residual overlaps are zero up to machine precision ($\approx \times10^{-16}$). Then, we build the perturbed density matrix $\rho_\varepsilon=\rho_G + \varepsilon\Xi$, and we verify numerically that:
+We consider $\rho_G$ to be a full-rank Gaussian state (here the free $t$-$V$ chin for $V=0$, at $L=4$, $\beta=2$. We choose a Hermitian weight-four Majorana operator, here $\Xi_0\propto\gamma_1\gamma_2\gamma_3\gamma_6+{\rm h.c.}$, and Hilbert--Schmidt-orthogonalize it against the span of $\{\mathds{1}\}\cup\{\gamma_a\gamma_b\}_{a<b}\cup\{\rho_G\}$ with a Gram-Schmidt procedure, and we normalize $\|\Xi\|_{\rm HS}=1$. The residual overlaps are zero up to machine precision ($\approx \times10^{-16}$). Then, we build the perturbed density matrix $\rho_\varepsilon=\rho_G + \varepsilon\Xi$, and we verify numerically that: \\
 
-(i) the covariance matrix is \emph{exactly} unchanged, $\Tr(\rho_\varepsilon\gamma_a\gamma_b) = \Tr(\rho_G\gamma_a\gamma_b)$, since the bilinear projections of $\Xi$ vanish identically after the Gram-Schmidt.
+(i) the covariance matrix is \emph{exactly} unchanged, $\Tr(\rho_\varepsilon\gamma_a\gamma_b) = \Tr(\rho_G\gamma_a\gamma_b)$, since the bilinear projections of $\Xi$ vanish identically after the Gram-Schmidt.\\
 
-(ii) the purity is unchanged at first order, $\Tr(\rho_\varepsilon^2)=\Tr(\rho_G^2)+2\varepsilon\Tr(\rho_G\Xi)+\varepsilon^2\Tr(\Xi^2)=\Tr(\rho_G^2)+\varepsilon^2$ since $\Tr(\rho_G\Xi)=0$ and $|\Xi\|_{\rm HS}^2=1$.
+(ii) the purity is unchanged at first order, $\Tr(\rho_\varepsilon^2)=\Tr(\rho_G^2)+2\varepsilon\Tr(\rho_G\Xi)+\varepsilon^2\Tr(\Xi^2)=\Tr(\rho_G^2)+\varepsilon^2$ since $\Tr(\rho_G\Xi)=0$ and $|\Xi\|_{\rm HS}^2=1$.\\
 
-(iii) positivity holds for $\varepsilon \leq 0.028$ (checked by full diagonalization of $\rho$), corresponding to the shown window in Fig.~\ref{fig3}. 
+(iii) positivity holds for $\varepsilon \leq 0.028$ (checked by full diagonalization of $\rho$), corresponding to the shown window in Fig.~\ref{fig3}. \\
 
 Consequently $W_{\rm FAF}(\rho_\varepsilon)=W_{\rm FAF}(\rho_G)+O(\varepsilon^2)$ remains strictly negative on the whole family as any single-copy covariance matrix would be blind, while $S_{\rm corr}(\rho_\varepsilon)$ grows and the four-point Wick violation $|\langle \gamma_1 \gamma_2 \gamma_3 \gamma_6 \rangle - {\rm Pf}|$ grows linearly in $\varepsilon$, certifying non-Gaussianity independently of our diagnostic. Since $W_{\rm FAF}$ depends on
 $\rho$ only through $(\Gamma_\rho,\Tr(\rho^2))$, this construction is available in the neighborhood of every full-rank Gaussian state with strictly negative witness value: blindness is thus generic and not fine-tuned.
@@ -622,6 +422,6 @@ $\rho$ only through $(\Gamma_\rho,\Tr(\rho^2))$, this construction is available 
 \label{sm:s4}
  
 All results are obtained by full exact diagonalization with dense Jordan-Wigner operators (using sparse Lanczos diagonalization for the $L=12$ ground state). The models that we study are: (i) the fermionic-spinless $t-V$ chain introduced in Eq.~\eqref{eq:tV} with open boundary conditions and $t=1, V=1.2$. (ii) an interacting Kitaev chain to show results with non-trivial pairing terms: 
-$\hat H_{\rm K}=\sum_i \tfrac12(t \hat c^\dagger_i\hat c^{}_{i+1} +\Delta \hat c^\dagger_i\hat c^\dagger_{i+1}+{\rm h.c.}) +\mu\,\hat n_i +V(\hat n_i-\tfrac12)(\hat n_{i+1}-\tfrac12)$ for $t=1, \Delta=0.6, \mu=0.4, V=0.8$. The results for the super-Majorana anticommutation and Hilbert-Schmidt Hermiticity hold to $<10^{-15}$. The identity~\eqref{eq:identity} holds to a relative deviation $\le3.5\times10^{-14}$ over all tested states including paired ones. $S_{\rm corr}\lesssim10^{-13}$ on all Gaussian families (free thermal, free RDMs, paired Kitaev thermal). The parity cat reproduces $n_\alpha=\tfrac12$ and $S_{\rm corr}=4\ln(2)$ down to machine precision. For the temperature scan of the $t$-$V$ chain presented in Fig.~\ref{fig1}, we choose $25$ equally spaced temperatures $T\in[0.05,50]$ at $L=8$. The RDMs computed for Fig.~\ref{fig2} use the $L=12$ ground state of the $t$-$V$ chain with $\ell\le6$ and the depolarization scan uses $25$ values $p\in[0,0.995]$ for a system with $L=8$, $V=2$. The codes reproducing all figures are available at {\color{red} Zenodo link}.
+$\hat H_{\rm K}=\sum_i \tfrac12(t \hat c^\dagger_i\hat c^{}_{i+1} +\Delta \hat c^\dagger_i\hat c^\dagger_{i+1}+{\rm h.c.}) +\mu\,\hat n_i +V(\hat n_i-\tfrac12)(\hat n_{i+1}-\tfrac12)$ for $t=1, \Delta=0.6, \mu=0.4, V=0.8$. The results for the super-Majorana anticommutation and Hilbert--Schmidt Hermiticity hold to $<10^{-15}$. The identity~\eqref{eq:identity} holds to a relative deviation $\le3.5\times10^{-14}$ over all tested states including paired ones. $S_{\rm corr}\lesssim10^{-13}$ on all Gaussian families (free thermal, free RDMs, paired Kitaev thermal). The parity cat reproduces $n_\alpha=\tfrac12$ and $S_{\rm corr}=4\ln(2)$ down to machine precision. For the temperature scan of the $t$-$V$ chain presented in Fig.~\ref{fig1}, we choose $25$ equally spaced temperatures $T\in[0.05,50]$ at $L=8$. The RDMs computed for Fig.~\ref{fig2} use the $L=12$ ground state of the $t$-$V$ chain with $\ell\le6$ and the depolarization scan uses $25$ values $p\in[0,0.995]$ for a system with $L=8$, $V=2$. %The codes reproducing all figures are available at {\color{red} Zenodo link}.
 
 \end{document}
